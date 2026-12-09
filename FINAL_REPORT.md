@@ -62,39 +62,13 @@ The Java side calls the Python service over HTTP; the Python side owns OCR + ML 
 - Passwords stored as **SHA-256 hashes** (never plaintext).
 - Receipt **binaries live on disk**, not in the DB; the DB stores the file path + OCR text.
 
-## 5. Login credentials (the ONLY place passwords are documented)
+## 5. Demo accounts
 
-| Role | Email | Password |
-|------|-------|----------|
-| Employee | `prem@claimsense.com` | `123456` |
-| Manager | `manager@claimsense.com` | `123456` |
-
-**Demo employee accounts** (added via `database/demo_users.sql`; all share one password):
-
-| Role | Name | Email | Password |
-|------|------|-------|----------|
-| Employee | Prem Pujara | `prempujara@claimsense.com` | `Claim@123` |
-| Employee | Yashvi Shah | `yashvi@claimsense.com` | `Claim@123` |
-| Employee | Mannan Shah | `mannan@claimsense.com` | `Claim@123` |
-| Employee | Deev Savani | `deev@claimsense.com` | `Claim@123` |
-| Employee | Jay Rathod | `jay@claimsense.com` | `Claim@123` |
-
-**Demo employees with seeded expense history** (added via `database/demo_expenses.sql`;
-each has 17–18 approved historical claims so the Isolation Forest has enough per-user
-history to return a real verdict instead of `INSUFFICIENT DATA`):
-
-| Role | Name | Email | Password |
-|------|------|-------|----------|
-| Employee | Aarav Mehta | `aarav@claimsense.com` | `Claim@123` |
-| Employee | Riya Sharma | `riya@claimsense.com` | `Claim@123` |
-| Employee | Arjun Nair | `arjun@claimsense.com` | `Claim@123` |
-| Employee | Ananya Iyer | `ananya@claimsense.com` | `Claim@123` |
-| Employee | Kabir Malhotra | `kabir@claimsense.com` | `Claim@123` |
-
-Passwords are stored only as **SHA-256 hashes** (via `PasswordUtil`); the plaintext above
-appears **nowhere else** — not in the SQL seed, not in JSP, not in client-side JS, not
-committed as secrets. DB credentials live in `config.properties` (server-side only), never
-exposed to the browser.
+Demo employee and manager accounts are created by `database/schema.sql`, `database/demo_users.sql`
+and `database/demo_expenses.sql`. Passwords are stored only as **SHA-256 hashes** (via `PasswordUtil`)
+and no plaintext password appears in the SQL seed, the JSP pages, client-side JS or this report.
+DB credentials live in `config.properties` (server-side only), never exposed to the browser.
+Credentials for the demo are shared with reviewers separately.
 
 ## 6. Prerequisites & install commands
 
@@ -203,7 +177,7 @@ After restarting Flask, `/predict` returned a real result again
 
 ## 13. Security & authorization
 
-- **Password hashing:** SHA-256; no plaintext anywhere except this credentials table.
+- **Password hashing:** SHA-256; no plaintext password anywhere in the repository.
 - **No secrets in the frontend:** DB URL/credentials only in server-side `config.properties`.
 - **Session + role filter** (`AuthenticationFilter`, verified):
   - Unauthenticated → redirected to login.
